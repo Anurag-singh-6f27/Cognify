@@ -1,0 +1,17 @@
+# React
+frontend/node_modules
+frontend/dist
+
+# Spring Boot
+Backend/main/target
+
+# Application Secrets
+Backend/main/src/main/resources/application.yaml
+
+# IDE
+.idea
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db
