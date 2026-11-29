@@ -420,10 +420,6 @@ Dark is the default and the choice is saved in `localStorage` under `cognify-the
 5. Test the affected API and UI flows.
 6. Open a pull request with a short summary and screenshots where relevant.
 
-## 📄 License
-
-No license has been chosen yet. Add a `LICENSE` file (for example MIT) before distributing this project publicly.
-
 <div align="center">
 <br/>
 
