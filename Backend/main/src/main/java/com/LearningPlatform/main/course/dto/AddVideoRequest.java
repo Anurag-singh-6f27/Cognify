@@ -10,9 +10,6 @@ import lombok.Setter;
 @Setter
 public class AddVideoRequest {
 
-    @NotBlank(message = "Title is required")
-    private String title;
-
     @NotBlank(message = "YouTube URL is required")
     private String youtubeUrl;
 

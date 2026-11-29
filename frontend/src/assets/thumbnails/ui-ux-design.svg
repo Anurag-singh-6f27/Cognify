@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="UI / UX Design">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1180" cy="80" r="260" fill="#fff" opacity=".07"/>
+<circle cx="760" cy="760" r="300" fill="#fff" opacity=".06"/>
+<rect width="1280" height="720" fill="url(#fade)"/>
+<g><rect x="730" y="180" width="300" height="360" rx="28" fill="#fff"/>
+<rect x="760" y="212" width="240" height="120" rx="14" fill="#c4b5fd"/><rect x="760" y="352" width="150" height="18" rx="9" fill="#a78bfa"/><rect x="760" y="388" width="220" height="14" rx="7" fill="#ddd6fe"/><rect x="760" y="416" width="190" height="14" rx="7" fill="#ddd6fe"/><rect x="760" y="470" width="240" height="48" rx="24" fill="#7c3aed"/>
+<path d="M1060 250 L1060 430 L1105 392 L1138 462 L1168 448 L1136 380 L1190 372Z" fill="#fde047" stroke="#0b1226" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="1130" cy="190" r="26" fill="none" stroke="#fff" stroke-width="8"/><rect x="1180" y="500" width="40" height="40" rx="8" fill="none" stroke="#fff" stroke-width="8"/></g>
+<rect x="80" y="341" width="72" height="8" rx="4" fill="#fde047"/>
+<text x="80" y="463" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">UI / UX</text><text x="80" y="560" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">Design</text>
+<text x="82" y="624" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="34" font-weight="500" fill="#fff" opacity=".85">Design apps people love</text>
+</svg>

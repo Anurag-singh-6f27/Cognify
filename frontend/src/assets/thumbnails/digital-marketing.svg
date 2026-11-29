@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Digital Marketing">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#be185d"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1180" cy="80" r="260" fill="#fff" opacity=".07"/>
+<circle cx="760" cy="760" r="300" fill="#fff" opacity=".06"/>
+<rect width="1280" height="720" fill="url(#fade)"/>
+<g><path d="M740 200 H1120 L1020 340 H840Z" fill="#fff" opacity=".95"/><path d="M840 340 H1020 L980 440 H880Z" fill="#fff" opacity=".75"/><path d="M880 440 H980 V540 H880Z" fill="#fde047"/>
+<circle cx="1160" cy="210" r="32" fill="#fde047"/><path d="M1160 190 V232 M1139 211 H1181" stroke="#be185d" stroke-width="9" stroke-linecap="round"/>
+<path d="M1100 420 q50 -10 70 -80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M1170 340 l-8 28 l-26 -16z" fill="#fff"/></g>
+<rect x="80" y="341" width="72" height="8" rx="4" fill="#fde047"/>
+<text x="80" y="463" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">Digital</text><text x="80" y="560" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">Marketing</text>
+<text x="82" y="624" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="34" font-weight="500" fill="#fff" opacity=".85">SEO, ads &amp; social media</text>
+</svg>

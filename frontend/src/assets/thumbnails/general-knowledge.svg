@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="General Knowledge">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0369a1"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1180" cy="80" r="260" fill="#fff" opacity=".07"/>
+<circle cx="760" cy="760" r="300" fill="#fff" opacity=".06"/>
+<rect width="1280" height="720" fill="url(#fade)"/>
+<g><circle cx="930" cy="350" r="190" fill="#fff" opacity=".18"/><circle cx="930" cy="350" r="190" fill="none" stroke="#fff" stroke-width="10"/><ellipse cx="930" cy="350" rx="60" ry="190" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/><ellipse cx="930" cy="350" rx="130" ry="190" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/><ellipse cx="930" cy="350" rx="190" ry="40" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/><ellipse cx="930" cy="270" rx="165" ry="28" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/><ellipse cx="930" cy="430" rx="165" ry="28" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/>
+<path d="M930 160 V540 M740 350 H1120" stroke="#fff" stroke-width="6" opacity=".7"/>
+<circle cx="1120" cy="190" r="30" fill="#fde047"/></g>
+<rect x="80" y="341" width="72" height="8" rx="4" fill="#fde047"/>
+<text x="80" y="463" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">General</text><text x="80" y="560" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-1">Knowledge</text>
+<text x="82" y="624" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" font-size="34" font-weight="500" fill="#fff" opacity=".85">Explore the world</text>
+</svg>

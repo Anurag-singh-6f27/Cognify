@@ -36,6 +36,16 @@ public class CourseController {
         return ResponseEntity.ok(course);
     }
 
+    @GetMapping("/students/search")
+    @PreAuthorize("hasRole('TEACHER')")
+    public ResponseEntity<List<StudentDto>> searchStudents(
+            @RequestParam String query) {
+
+        return ResponseEntity.ok(
+                courseService.searchStudents(query)
+        );
+    }
+
     // 🔹 Add Video
     @PostMapping("/{courseId}/videos")
     @PreAuthorize("hasRole('TEACHER')")
@@ -45,7 +55,6 @@ public class CourseController {
 
         Video video = courseService.addVideo(
                 courseId,
-                request.getTitle(),
                 request.getYoutubeUrl(),
                 request.getOrderIndex()
         );
@@ -75,6 +84,27 @@ public class CourseController {
         );
 
         return ResponseEntity.ok(enrollment);
+    }
+
+    @GetMapping("/{courseId}/students")
+    @PreAuthorize("hasRole('TEACHER')")
+    public ResponseEntity<List<StudentDto>> getEnrolledStudents(
+            @PathVariable Integer courseId) {
+
+        return ResponseEntity.ok(
+                courseService.getEnrolledStudents(courseId)
+        );
+    }
+
+    @DeleteMapping("/{courseId}/students/{studentId}")
+    @PreAuthorize("hasRole('TEACHER')")
+    public ResponseEntity<Void> removeStudent(
+            @PathVariable Integer courseId,
+            @PathVariable Integer studentId) {
+
+        courseService.removeStudent(courseId, studentId);
+
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/teacher")

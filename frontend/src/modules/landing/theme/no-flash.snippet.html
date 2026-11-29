@@ -1,0 +1,17 @@
+<!--
+  Paste inside <head> of index.html, BEFORE the app bundle.
+  It only runs on the landing route ("/"), so other pages are untouched.
+  Keep the storage key in sync with LANDING_THEME_KEY in useLandingTheme.ts.
+-->
+<script>
+  (function () {
+    try {
+      if (location.pathname !== "/") return;
+      var p = localStorage.getItem("cognify-theme");
+      var dark = p === "dark" || (p !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+      var r = document.documentElement;
+      r.style.colorScheme = dark ? "dark" : "light";
+      r.style.backgroundColor = dark ? "#090D1A" : "#FBFBFD";
+    } catch (e) {}
+  })();
+</script>

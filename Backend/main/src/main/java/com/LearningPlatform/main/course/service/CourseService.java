@@ -1,28 +1,37 @@
 package com.LearningPlatform.main.course.service;
 
+import com.LearningPlatform.main.auth.dto.YoutubeVideoInfo;
+import com.LearningPlatform.main.course.dto.StudentDto;
 import com.LearningPlatform.main.auth.model.Role;
 import com.LearningPlatform.main.auth.model.User;
 import com.LearningPlatform.main.auth.repository.UserRepository;
+import com.LearningPlatform.main.auth.service.YoutubeService;
 import com.LearningPlatform.main.course.dto.CourseResponse;
 import com.LearningPlatform.main.course.dto.ProgressResponse;
 import com.LearningPlatform.main.course.dto.TeacherDashboardResponse;
 import com.LearningPlatform.main.course.model.Course;
 import com.LearningPlatform.main.course.model.CourseEnrollment;
-import com.LearningPlatform.main.course.model.CourseProgress;
 import com.LearningPlatform.main.course.model.Video;
 import com.LearningPlatform.main.course.repository.CourseEnrollmentRepository;
-import com.LearningPlatform.main.course.repository.CourseProgressRepository;
 import com.LearningPlatform.main.course.repository.CourseRepository;
 import com.LearningPlatform.main.course.repository.VideoRepository;
+import com.LearningPlatform.main.exceptionHandling.exceptions.ForbiddenActionException;
+import com.LearningPlatform.main.exceptionHandling.exceptions.ResourceNotFoundException;
+import com.LearningPlatform.main.videoprogress.model.VideoProgress;
+import com.LearningPlatform.main.videoprogress.model.VideoStatus;
+import com.LearningPlatform.main.videoprogress.repository.VideoProgressRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -32,7 +41,8 @@ public class CourseService {
     private final UserRepository userRepository;
     private final VideoRepository videoRepository;
     private final CourseEnrollmentRepository courseEnrollmentRepository;
-    private final CourseProgressRepository courseProgressRepository;
+    private final VideoProgressRepository videoProgressRepository;
+    private final YoutubeService youtubeService;
 
     public Course createCourse(String title, String description) {
 
@@ -51,7 +61,7 @@ public class CourseService {
         return courseRepository.save(course);
     }
 
-    public Video addVideo(Integer courseId, String title, String youtubeUrl, Integer orderIndex) {
+    public Video addVideo(Integer courseId, String youtubeUrl, Integer orderIndex) {
 
         User user = getCurrentUser();
 
@@ -68,24 +78,40 @@ public class CourseService {
 
         String videoId = extractVideoId(youtubeUrl);
 
-        String thumbnailUrl =
-                generateThumbnailUrl(videoId);
+        YoutubeVideoInfo youtubeInfo =
+                youtubeService.getVideoInfo(videoId);
 
         Video video = new Video();
 
-        video.setTitle(title);
+        video.setVideoId(videoId);
+
         video.setYoutubeUrl(youtubeUrl);
-        video.setThumbnailUrl(thumbnailUrl);
+
+        video.setTitle(
+                youtubeInfo.getTitle()
+        );
+
+        video.setDescription(
+                youtubeInfo.getDescription()
+        );
+
+        video.setChannelTitle(
+                youtubeInfo.getChannelTitle()
+        );
+
+        video.setThumbnailUrl(
+                youtubeInfo.getThumbnailUrl()
+        );
+
+        video.setDuration(
+                youtubeInfo.getDuration()
+        );
 
         video.setOrderIndex(orderIndex);
+
         video.setCourse(course);
 
         video.setCreatedAt(LocalDateTime.now());
-
-        video.setDuration(300);
-
-
-        System.out.println("VIDEO ID = " + videoId);
 
         return videoRepository.save(video);
     }
@@ -134,6 +160,84 @@ public class CourseService {
 
 
         return courseEnrollmentRepository.save(enrollment);
+    }
+
+    public List<StudentDto> getEnrolledStudents(Integer courseId) {
+
+        User teacher = getCurrentUser();
+
+        if (!teacher.getRole().equals(Role.TEACHER)) {
+            throw new RuntimeException("Only teachers can view enrolled students");
+        }
+
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+
+        if (!course.getTeacher().getId().equals(teacher.getId())) {
+            throw new RuntimeException("You can only view students of your own course");
+        }
+
+        List<CourseEnrollment> enrollments =
+                courseEnrollmentRepository.findByCourseId(courseId);
+
+        return enrollments.stream()
+                .map(enrollment -> {
+
+                    User student = userRepository.findById(
+                                    Long.valueOf(enrollment.getStudentId()))
+                            .orElseThrow(() ->
+                                    new RuntimeException("Student not found"));
+
+                    return StudentDto.builder()
+                            .id(student.getId().intValue())
+                            .name(student.getName())
+                            .email(student.getEmail())
+                            .build();
+
+                })
+                .toList();
+    }
+
+    public List<StudentDto> searchStudents(String query) {
+
+        User teacher = getCurrentUser();
+
+        if (!teacher.getRole().equals(Role.TEACHER)) {
+            throw new RuntimeException("Only teachers can search students");
+        }
+
+        return userRepository.searchStudents(query)
+                .stream()
+                .map(student -> StudentDto.builder()
+                        .id(student.getId().intValue())
+                        .name(student.getName())
+                        .email(student.getEmail())
+                        .build())
+                .toList();
+    }
+
+    public void removeStudent(Integer courseId, Integer studentId) {
+
+        User teacher = getCurrentUser();
+
+        if (!teacher.getRole().equals(Role.TEACHER)) {
+            throw new RuntimeException("Only teachers can remove students");
+        }
+
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+
+        if (!course.getTeacher().getId().equals(teacher.getId())) {
+            throw new RuntimeException("You can only modify your own course");
+        }
+
+        CourseEnrollment enrollment =
+                courseEnrollmentRepository
+                        .findByCourseIdAndStudentId(courseId, studentId)
+                        .orElseThrow(() ->
+                                new RuntimeException("Student is not enrolled"));
+
+        courseEnrollmentRepository.delete(enrollment);
     }
 
     public List<Course> getStudentCourses() {
@@ -212,73 +316,101 @@ public class CourseService {
             throw new RuntimeException("Only students can access their courses");
         }
 
-        Integer studentId = user.getId().intValue();
-
+        // 3 queries in total, however many courses: enrollments (with course), video counts, progress.
         List<CourseEnrollment> enrollments =
-                courseEnrollmentRepository.findByStudentId(studentId);
+                courseEnrollmentRepository.findWithCourseByStudentId(user.getId().intValue());
+
+        Map<Integer, Long> counts = videoCounts(
+                enrollments.stream().map(CourseEnrollment::getCourseId).toList());
+        Map<Integer, double[]> byCourse = progressByCourse(user.getId());
 
         return enrollments.stream()
                 .map(enrollment -> {
-                    Course course = courseRepository.findById(enrollment.getCourseId())
-                            .orElseThrow();
-                    int totalVideos = videoRepository
-                            .findByCourse_IdOrderByOrderIndexAsc(course.getId())
-                            .size();
+                    Course course = enrollment.getCourse();
+                    int totalVideos = counts.getOrDefault(course.getId(), 0L).intValue();
+                    double[] agg = byCourse.getOrDefault(course.getId(), new double[3]);
+
+                    double percentage = totalVideos > 0 ? agg[1] / totalVideos : 0;
 
                     return new CourseResponse(
                             course.getId(),
                             course.getTitle(),
                             course.getDescription(),
-                            totalVideos
+                            totalVideos,
+                            Math.round(percentage * 10) / 10.0,
+                            (int) agg[0] + " / " + totalVideos
                     );
                 })
                 .toList();
     }
 
+    /**
+     * Per-course numbers for one student, derived from video_progress (never stored twice):
+     * courseId -> [completedLessons, sumOfLessonPercent, totalWatchSeconds].
+     * A completed lesson counts as 100% so a finished course reads 100%.
+     */
+    private Map<Integer, double[]> progressByCourse(Long studentId) {
+        Map<Integer, double[]> byCourse = new HashMap<>();
+
+        for (VideoProgress vp : videoProgressRepository.findByStudentId(studentId)) {
+            if (vp.getCourseId() == null) {
+                continue;
+            }
+            boolean completed = vp.getStatus() == VideoStatus.COMPLETED || vp.isCompleted();
+
+            double[] agg = byCourse.computeIfAbsent(vp.getCourseId(), k -> new double[3]);
+            if (completed) {
+                agg[0] += 1;
+            }
+            agg[1] += completed ? 100.0 : vp.getCompletionPercentage();
+            agg[2] += vp.getTotalWatchSec();
+        }
+        return byCourse;
+    }
+
+    /** courseId -> number of videos, for many courses in one query. */
+    private Map<Integer, Long> videoCounts(List<Integer> courseIds) {
+        Map<Integer, Long> counts = new HashMap<>();
+        if (courseIds.isEmpty()) {
+            return counts;
+        }
+        for (Object[] row : videoRepository.countByCourseIds(courseIds)) {
+            counts.put(((Number) row[0]).intValue(), ((Number) row[1]).longValue());
+        }
+        return counts;
+    }
+
     public List<ProgressResponse> getStudentProgress() {
 
-        String email = SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getName();
+        User student = getCurrentUser();
 
-        User student = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        // Start from enrollments so enrolled-but-untouched courses appear too.
+        List<CourseEnrollment> enrollments =
+                courseEnrollmentRepository.findWithCourseByStudentId(student.getId().intValue());
 
-        // 🔹 Get all course progress directly (BEST APPROACH)
-        List<CourseProgress> progressList =
-                courseProgressRepository.findByStudent_Id(student.getId());
+        Map<Integer, double[]> byCourse = progressByCourse(student.getId());
+        Map<Integer, Long> counts = videoCounts(
+                enrollments.stream().map(CourseEnrollment::getCourseId).toList());
 
-        return progressList.stream().map(progress -> {
+        return enrollments.stream()
+                .map(enrollment -> {
+                    Course course = enrollment.getCourse();
+                    int totalVideos = counts.getOrDefault(course.getId(), 0L).intValue();
+                    double[] agg = byCourse.getOrDefault(course.getId(), new double[3]);
 
-            Course course = progress.getCourse();
+                    // Unstarted videos count as 0, so divide by ALL videos in the course.
+                    double percentage = totalVideos > 0 ? agg[1] / totalVideos : 0;
 
-            int completedVideos = progress.getVideosCompleted() != null
-                    ? progress.getVideosCompleted()
-                    : 0;
-
-            int totalVideos = course.getVideos() != null
-                    ? course.getVideos().size()
-                    : 0;
-
-            double percentage = progress.getCompletionPercentage() != null
-                    ? progress.getCompletionPercentage()
-                    : 0;
-
-            long totalWatchTime = progress.getTotalWatchTime() != null
-                    ? progress.getTotalWatchTime()
-                    : 0;
-
-            return new ProgressResponse(
-                    course.getId(),
-                    course.getTitle(),
-                    completedVideos,
-                    totalVideos,
-                    percentage,
-                    totalWatchTime
-            );
-
-        }).toList();
+                    return new ProgressResponse(
+                            course.getId(),
+                            course.getTitle(),
+                            (int) agg[0],
+                            totalVideos,
+                            percentage,
+                            (long) agg[2]
+                    );
+                })
+                .toList();
     }
 
     public List<Video> getCourseVideos(Integer courseId) {
@@ -337,26 +469,45 @@ public class CourseService {
                 courseEnrollmentRepository
                         .countUniqueStudentsByCourseIds(courseIds);
 
-        Double avgCompletion =
-                courseProgressRepository
-                        .getAverageCompletion(courseIds);
+        Object[] sums = videoProgressRepository.sumForCourses(courseIds).getFirst();
+        Object[] done = videoProgressRepository.sumCompletedForCourses(courseIds, VideoStatus.COMPLETED).getFirst();
+        long totalWatchTime = ((Number) sums[1]).longValue();
 
-        Long totalWatchTime =
-                courseProgressRepository
-                        .getTotalWatchTime(courseIds);
+        // a completed lesson counts as 100% (swap its stored percent for 100)
+        double completionSum = ((Number) sums[0]).doubleValue()
+                - ((Number) done[1]).doubleValue()
+                + 100.0 * ((Number) done[0]).longValue();
+
+        // every enrolled student x every video, so students who never started pull the average down
+        long possible = 0;
+        for (Integer courseId : courseIds) {
+            possible += (long) courseEnrollmentRepository.findByCourseId(courseId).size()
+                    * videoRepository.countByCourse_Id(courseId);
+        }
+        double avgCompletion = possible > 0 ? completionSum / possible : 0;
 
         return new TeacherDashboardResponse(
                 (int) totalCourses,
                 totalStudents,
-                avgCompletion == null ? 0 : avgCompletion,
-                totalWatchTime == null ? 0 : totalWatchTime
+                avgCompletion,
+                totalWatchTime
         );
     }
 
+    @Transactional
     public void deleteVideo(Integer videoId) {
-            Video video = videoRepository.findById(videoId)
-                    .orElseThrow(() ->
-                            new RuntimeException("Video not found"));
+        Video video = videoRepository.findById(videoId)
+                .orElseThrow(() -> new ResourceNotFoundException("Video not found"));
+
+        // Only the teacher who owns the course may delete its videos.
+        User caller = getCurrentUser();
+        if (caller.getRole() != Role.TEACHER
+                || video.getCourse().getTeacher() == null
+                || !video.getCourse().getTeacher().getId().equals(caller.getId())) {
+            throw new ForbiddenActionException("You can only delete videos from your own courses");
+        }
+
+        videoProgressRepository.deleteByVideoId(videoId.longValue());
         videoRepository.delete(video);
     }
 

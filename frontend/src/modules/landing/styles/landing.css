@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Registered so gradients (which can't normally transition) cross-fade on theme change. */
+@property --l-grad-a { syntax: '<color>'; inherits: true; initial-value: #4f46e5; }
+@property --l-grad-b { syntax: '<color>'; inherits: true; initial-value: #9333ea; }
+@property --l-grad-c { syntax: '<color>'; inherits: true; initial-value: #06b6d4; }
+@property --l-btn-from { syntax: '<color>'; inherits: true; initial-value: #4f46e5; }
+@property --l-btn-mid { syntax: '<color>'; inherits: true; initial-value: #6366f1; }
+@property --l-btn-to { syntax: '<color>'; inherits: true; initial-value: #7c3aed; }
+@property --l-frame-a { syntax: '<color>'; inherits: true; initial-value: #e2e8f0; }
+@property --l-frame-b { syntax: '<color>'; inherits: true; initial-value: #f1f5f9; }
+@property --l-frame-c { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+
+/* ==========================================================================
+   Design tokens. Light is the default; dark is applied via data-theme="dark"
+   on .landing-root (set by useLandingTheme). Everything below reads from these.
+   ========================================================================== */
+.landing-root {
+  --l-bg: #fbfbfd;
+  --l-bg-2: #ffffff;
+  --l-card: #ffffff;
+  --l-inset: #f8fafc;
+  --l-text: #0f172a;
+  --l-text-2: #475569;
+  --l-muted: #64748b;
+  --l-faint: #cbd5e1;
+  --l-border: #e2e8f0;
+  --l-border-strong: #cbd5e1;
+  --l-accent: #4f46e5;
+  --l-accent-text: #4338ca;
+  --l-accent-soft: #eef2ff;
+  --l-accent-soft-border: #c7d2fe;
+  --l-nav-bg: rgba(255, 255, 255, 0.85);
+  --l-nav-bg-solid: rgba(255, 255, 255, 0.98);
+  --l-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --l-shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --l-shadow-lg: 0 28px 60px -20px rgba(49, 46, 129, 0.28), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --l-frame-a: #e2e8f0; --l-frame-b: #f1f5f9; --l-frame-c: #ffffff;
+  --l-glow-a: rgba(99, 102, 241, 0.14);
+  --l-glow-b: rgba(139, 92, 246, 0.09);
+  --l-grid: rgba(148, 163, 184, 0.09);
+  --l-grad-a: #4f46e5;
+  --l-grad-b: #9333ea;
+  --l-grad-c: #06b6d4;
+  --l-btn-from: #4f46e5;
+  --l-btn-mid: #6366f1;
+  --l-btn-to: #7c3aed;
+  --l-btn-shadow: rgba(79, 70, 229, 0.4);
+  /* icon tiles */
+  --l-ind-bg: #eef2ff; --l-ind-bd: #e0e7ff; --l-ind-fg: #4f46e5;
+  --l-pur-bg: #faf5ff; --l-pur-bd: #f3e8ff; --l-pur-fg: #9333ea;
+  --l-cyn-bg: #ecfeff; --l-cyn-bd: #cffafe; --l-cyn-fg: #0891b2;
+  --l-ok-bg: #ecfdf5; --l-ok-bd: #a7f3d0; --l-ok-fg: #059669;
+  --l-warn-bg: #fffbeb; --l-warn-bd: #fde68a; --l-warn-fg: #d97706;
+  /* 3D headline: face fill (top to bottom), solid-line extrusion steps, gradient-line extrusion steps, soft ground shadow, glow */
+  --l3d-fill-a: #0a1030; --l3d-fill-b: #2a3472;
+  --l3d-e1: #b4bce3; --l3d-e2: #c9cfec; --l3d-e3: #dce0f3; --l3d-e4: #eaecf8;
+  --l3d-g1: rgba(99, 102, 241, 0.55); --l3d-g2: rgba(99, 102, 241, 0.36); --l3d-g3: rgba(99, 102, 241, 0.22); --l3d-g4: rgba(99, 102, 241, 0.12);
+  --l3d-soft: rgba(49, 46, 129, 0.2);
+  --l3d-glow: rgba(124, 92, 255, 0.16);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--l-text);
+  background-color: var(--l-bg);
+  overflow-x: clip;
+  position: relative;
+  color-scheme: light;
+}
+
+.landing-root[data-theme="dark"] {
+  --l-bg: #090d1a;
+  --l-bg-2: #111827;
+  --l-card: #182338;
+  --l-inset: #141e33;
+  --l-text: #f8fafc;
+  --l-text-2: #a8b3c7;
+  --l-muted: #8794ab;
+  --l-faint: #36435e;
+  --l-border: #28334a;
+  --l-border-strong: #364360;
+  --l-accent: #a794ff;
+  --l-accent-text: #b9a9ff;
+  --l-accent-soft: rgba(124, 92, 255, 0.14);
+  --l-accent-soft-border: rgba(124, 92, 255, 0.38);
+  --l-nav-bg: rgba(9, 13, 26, 0.8);
+  --l-nav-bg-solid: rgba(9, 13, 26, 0.98);
+  --l-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --l-shadow-md: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+  --l-shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124, 92, 255, 0.06);
+  --l-frame-a: #222f4c; --l-frame-b: #172138; --l-frame-c: #111827;
+  --l-glow-a: rgba(124, 92, 255, 0.22);
+  --l-glow-b: rgba(34, 211, 238, 0.07);
+  --l-grid: rgba(148, 163, 184, 0.05);
+  --l-grad-a: #a78bfa;
+  --l-grad-b: #8b7bff;
+  --l-grad-c: #22d3ee;
+  --l-btn-from: #6d4df0;
+  --l-btn-mid: #7c5cff;
+  --l-btn-to: #8b6bff;
+  --l-btn-shadow: rgba(124, 92, 255, 0.45);
+  --l-ind-bg: rgba(124, 92, 255, 0.16); --l-ind-bd: rgba(124, 92, 255, 0.34); --l-ind-fg: #b4a4ff;
+  --l-pur-bg: rgba(168, 85, 247, 0.16); --l-pur-bd: rgba(168, 85, 247, 0.34); --l-pur-fg: #d1a9ff;
+  --l-cyn-bg: rgba(34, 211, 238, 0.12); --l-cyn-bd: rgba(34, 211, 238, 0.3); --l-cyn-fg: #22d3ee;
+  --l-ok-bg: rgba(16, 185, 129, 0.14); --l-ok-bd: rgba(16, 185, 129, 0.34); --l-ok-fg: #34d399;
+  --l-warn-bg: rgba(245, 158, 11, 0.14); --l-warn-bd: rgba(245, 158, 11, 0.34); --l-warn-fg: #fbbf24;
+  --l3d-fill-a: #ffffff; --l3d-fill-b: #c9d0ee;
+  --l3d-e1: rgba(150, 160, 220, 0.55); --l3d-e2: rgba(108, 116, 196, 0.4); --l3d-e3: rgba(72, 78, 156, 0.3); --l3d-e4: rgba(46, 50, 116, 0.22);
+  --l3d-g1: rgba(120, 96, 236, 0.7); --l3d-g2: rgba(84, 66, 196, 0.5); --l3d-g3: rgba(56, 44, 146, 0.36); --l3d-g4: rgba(34, 28, 104, 0.26);
+  --l3d-soft: rgba(0, 0, 0, 0.5);
+  --l3d-glow: rgba(124, 92, 255, 0.26);
+  color-scheme: dark;
+}
+
+/* ---------- Typography & text colours ---------- */
+.landing-root .landing-heading { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
+.landing-root .landing-h1 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.035em; }
+.landing-root .landing-h2 { font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem); line-height: 1.15; }
+.landing-root .l-text { color: var(--l-text); }
+.landing-root .l-text-2 { color: var(--l-text-2); }
+.landing-root .l-muted { color: var(--l-muted); }
+.landing-root .l-faint { color: var(--l-faint); }
+.landing-root .l-accent { color: var(--l-accent-text); }
+.landing-root .landing-gradient-text {
+  background-image: linear-gradient(90deg, var(--l-grad-a), var(--l-grad-b), var(--l-grad-c));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- Premium 3D headline ----------
+   Markup: <span class="landing-3d" data-text="Same text"><span class="landing-3d-face …">Same text</span></span>
+   The face is the visible lettering (gradient-filled). ::before is a duplicate of the text sitting behind it,
+   stacked with em-based text-shadow steps to form a shallow extrusion, then a soft ground shadow and glow.
+   Offsets are in em so the depth scales with the font size. */
+.landing-root .landing-3d { position: relative; display: inline-block; text-wrap: balance; }
+.landing-root .landing-3d::before {
+  content: attr(data-text);
+  content: attr(data-text) / "";           /* alt text empty: screen readers skip the duplicate */
+  position: absolute; inset: 0; pointer-events: none; user-select: none;
+  background: none; -webkit-text-fill-color: currentColor; text-wrap: balance;
+}
+.landing-root .landing-3d-face { position: relative; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Solid line: soft top-to-bottom tonal fill + cool extrusion */
+.landing-root .landing-3d-face--solid {
+  background-image: linear-gradient(180deg, var(--l3d-fill-a) 12%, var(--l3d-fill-b) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.landing-root .landing-3d--solid::before {
+  color: var(--l3d-e1);
+  text-shadow:
+    0 0.012em 0 var(--l3d-e1),
+    0 0.026em 0 var(--l3d-e2),
+    0 0.040em 0 var(--l3d-e3),
+    0 0.054em 0 var(--l3d-e4),
+    0 0.22em 0.42em var(--l3d-soft),
+    0 0 0.9em var(--l3d-glow);
+}
+
+/* Gradient line: extrusion is the same indigo family, so the depth feels tinted rather than grey */
+.landing-root .landing-3d--grad::before {
+  color: var(--l3d-g1);
+  text-shadow:
+    0 0.012em 0 var(--l3d-g1),
+    0 0.026em 0 var(--l3d-g2),
+    0 0.040em 0 var(--l3d-g3),
+    0 0.054em 0 var(--l3d-g4),
+    0 0.22em 0.42em var(--l3d-soft),
+    0 0 1em var(--l3d-glow);
+}
+
+/* Section headings: same idea, lighter. One filter on the heading covers solid and gradient text alike. */
+.landing-root .landing-h2 { filter: drop-shadow(0 1px 0 var(--l3d-e2)) drop-shadow(0 0.18em 0.3em var(--l3d-soft)); }
+.landing-root .landing-cta .landing-h2 { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.28)) drop-shadow(0 0.2em 0.35em rgba(0, 0, 0, 0.4)); }
+
+.landing-root .l-link { color: var(--l-text-2); transition: color 0.15s ease; }
+.landing-root .l-link:hover { color: var(--l-accent-text); }
+
+/* ---------- Surfaces ---------- */
+.landing-root .l-bg { background-color: var(--l-bg); }
+.landing-root .l-bg-2 { background-color: var(--l-bg-2); }
+.landing-root .l-border { border-color: var(--l-border); }
+.landing-root .l-card {
+  background-color: var(--l-card); border: 1px solid var(--l-border); box-shadow: var(--l-shadow-sm);
+}
+.landing-root .l-inset { background-color: var(--l-inset); border: 1px solid var(--l-border); }
+.landing-root .landing-glass-card {
+  background-color: var(--l-card); border: 1px solid var(--l-border);
+  box-shadow: var(--l-shadow-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.landing-root .landing-glass-card:hover { border-color: var(--l-accent-soft-border); }
+.landing-root .landing-frame { background-image: linear-gradient(to bottom, var(--l-frame-a), var(--l-frame-b) 45%, var(--l-frame-c)); border: 1px solid var(--l-border); box-shadow: var(--l-shadow-lg); }
+.landing-root .landing-addr { background-color: var(--l-card); border: 1px solid var(--l-border); color: var(--l-muted); }
+.landing-root .landing-float-card { background-color: var(--l-card); border: 1px solid var(--l-border); box-shadow: var(--l-shadow-md); }
+
+.landing-root .l-tile-indigo { background: var(--l-ind-bg); border: 1px solid var(--l-ind-bd); color: var(--l-ind-fg); }
+.landing-root .l-tile-purple { background: var(--l-pur-bg); border: 1px solid var(--l-pur-bd); color: var(--l-pur-fg); }
+.landing-root .l-tile-cyan { background: var(--l-cyn-bg); border: 1px solid var(--l-cyn-bd); color: var(--l-cyn-fg); }
+.landing-root .l-tile-ok { background: var(--l-ok-bg); border: 1px solid var(--l-ok-bd); color: var(--l-ok-fg); }
+.landing-root .l-tile-warn { background: var(--l-warn-bg); border: 1px solid var(--l-warn-bd); color: var(--l-warn-fg); }
+.landing-root .l-fg-purple { color: var(--l-pur-fg); }
+.landing-root .l-fg-indigo { color: var(--l-ind-fg); }
+.landing-root .l-fg-ok { color: var(--l-ok-fg); }
+
+/* ---------- Layout ---------- */
+.landing-root .landing-section { padding-block: clamp(4rem, 3rem + 4vw, 6.5rem); }
+.landing-root section[id] { scroll-margin-top: 5rem; }
+
+/* ---------- Hero backdrop ---------- */
+.landing-root .landing-ambient-glow {
+  position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+  width: min(1000px, 140vw); height: 520px;
+  background: radial-gradient(circle at 50% 30%, var(--l-glow-a) 0%, var(--l-glow-b) 38%, transparent 70%);
+  pointer-events: none; z-index: 0; filter: blur(60px);
+}
+.landing-root .landing-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--l-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--l-grid) 1px, transparent 1px);
+}
+
+/* ---------- Badge ---------- */
+.landing-root .landing-badge {
+  background: var(--l-accent-soft); border: 1px solid var(--l-accent-soft-border); color: var(--l-accent-text);
+}
+
+/* ---------- Buttons ---------- */
+.landing-root .landing-btn-primary {
+  background: linear-gradient(135deg, var(--l-btn-from) 0%, var(--l-btn-mid) 55%, var(--l-btn-to) 100%);
+  box-shadow: 0 10px 24px -6px var(--l-btn-shadow);
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease, filter 0.35s ease;
+  color: #fff; cursor: pointer;
+}
+.landing-root .landing-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px var(--l-btn-shadow); filter: brightness(1.04); }
+.landing-root .landing-btn-primary:active { transform: translateY(0) scale(0.98); box-shadow: 0 6px 14px -6px var(--l-btn-shadow); }
+.landing-root .landing-btn-secondary {
+  background: var(--l-card); border: 1px solid var(--l-border-strong); color: var(--l-text);
+  box-shadow: var(--l-shadow-sm); cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.landing-root .landing-btn-secondary:hover { border-color: var(--l-accent-soft-border); background: var(--l-inset); transform: translateY(-1px); }
+.landing-root .landing-btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+/* ---------- Focus (keyboard only) ---------- */
+.landing-root :is(a, button, [role="tab"], [role="radio"]):focus-visible {
+  outline: 2px solid var(--l-accent); outline-offset: 2px; border-radius: 0.5rem;
+}
+
+/* ---------- Navbar ---------- */
+.landing-root .landing-nav-bg {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background-color: var(--l-nav-bg); border-bottom: 1px solid var(--l-border);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: opacity 0.3s ease;
+}
+.landing-root[data-theme="dark"] .landing-nav-bg { box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.7); }
+.landing-root .landing-nav[data-solid="true"] .landing-nav-bg { opacity: 1; }
+.landing-root .landing-nav-link { position: relative; padding-block: 0.35rem; font-size: 0.875rem; font-weight: 500; color: var(--l-text-2); transition: color 0.15s ease; }
+.landing-root .landing-nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--l-grad-a), var(--l-grad-c)); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.landing-root .landing-nav-link:hover { color: var(--l-text); }
+.landing-root .landing-nav-link[aria-current="true"] { color: var(--l-accent-text); font-weight: 600; }
+.landing-root .landing-nav-link[aria-current="true"]::after { transform: scaleX(1); }
+.landing-root .landing-drawer {
+  background-color: var(--l-nav-bg-solid); border-bottom: 1px solid var(--l-border);
+  max-height: calc(100dvh - 4.25rem); overflow-y: auto; box-shadow: var(--l-shadow-md);
+}
+.landing-root .landing-drawer-link { display: block; padding: 0.6rem 0.75rem; border-radius: 0.6rem; font-weight: 500; color: var(--l-text-2); }
+.landing-root .landing-drawer-link[aria-current="true"] { color: var(--l-accent-text); background: var(--l-accent-soft); font-weight: 600; }
+.landing-root .landing-drawer-link:hover { background: var(--l-inset); }
+
+/* ---------- Theme toggle ---------- */
+.landing-root .landing-theme-toggle {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 0.75rem;
+  background: var(--l-inset); border: 1px solid var(--l-border);
+}
+.landing-root .landing-theme-option {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 0.55rem; color: var(--l-muted); cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.landing-root .landing-theme-option:hover { color: var(--l-text); }
+.landing-root .landing-theme-option[aria-checked="true"] { background: var(--l-card); color: var(--l-accent-text); box-shadow: var(--l-shadow-sm); }
+.landing-root .landing-theme-option::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+  white-space: nowrap; padding: 0.3rem 0.55rem; border-radius: 0.45rem; font-size: 0.7rem; font-weight: 500;
+  background: var(--l-text); color: var(--l-bg); box-shadow: var(--l-shadow-md);
+  opacity: 0; transform: translateY(-3px); pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.landing-root .landing-theme-option:hover::after,
+.landing-root .landing-theme-option:focus-visible::after { opacity: 1; transform: none; transition-delay: 0.25s; }
+@media (hover: none) { .landing-root .landing-theme-option::after { display: none; } }
+
+/* ---------- Product showcase ---------- */
+.landing-root .landing-tab {
+  color: var(--l-text-2); transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; cursor: pointer;
+}
+.landing-root .landing-tab:hover { color: var(--l-text); background: var(--l-inset); }
+.landing-root .landing-tab[aria-selected="true"] {
+  color: #fff; background: linear-gradient(135deg, var(--l-btn-from), var(--l-btn-to)); box-shadow: 0 6px 16px -6px var(--l-btn-shadow);
+}
+.landing-root .landing-preview-stack { display: grid; }
+.landing-root .landing-preview {
+  grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.landing-root .landing-preview[data-active="true"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.landing-root .landing-fade-in { animation: landing-fade-in 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+@keyframes landing-fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Footer ---------- */
+.landing-root .landing-footer { background: var(--l-bg-2); border-top: 1px solid var(--l-border); }
+
+/* ---------- Final CTA (dark purple in both themes) ---------- */
+.landing-root .landing-cta {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #2e1065 100%);
+  border: 1px solid rgba(124, 92, 255, 0.28); box-shadow: var(--l-shadow-lg); color: #fff;
+}
+.landing-root[data-theme="dark"] .landing-cta { background: linear-gradient(135deg, #17163f 0%, #261a63 55%, #3b1a80 100%); border-color: rgba(167, 148, 255, 0.35); }
+
+/* ---------- Utilities ---------- */
+.landing-root .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.landing-root .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Smooth scrolling only while the landing page is mounted (class toggled in LandingPage). */
+@media (prefers-reduced-motion: no-preference) {
+  html.landing-smooth { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-root .landing-preview, .landing-root .landing-btn-primary, .landing-root .landing-btn-secondary,
+  .landing-root .landing-nav-link::after, .landing-root .landing-theme-option::after { transition: none; }
+  .landing-root .landing-fade-in { animation: none; }
+}
+
+
+/* ==========================================================================
+   MOTION
+   Only transform / opacity are animated. Everything here is inside
+   no-preference so reduced-motion users get the final, static state.
+   ========================================================================== */
+
+/* Hero headline lines: block-level rows with a little breathing room so the extrusion + glow are never clipped. */
+.landing-root .landing-line { display: block; padding-bottom: 0.06em; }
+
+/* Hover lift shared by feature + step cards. Inner element, so it never fights framer's entrance transform on the outer one. */
+.landing-root .landing-lift { position: relative; isolation: isolate; height: 100%; }
+.landing-root .landing-lift::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(70% 90% at 50% 0%, var(--l-accent-soft), transparent 72%);
+  transition: opacity 0.3s ease;
+}
+.landing-root .landing-icon { transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.landing-root .landing-bullet { transition: transform 0.2s ease, border-color 0.2s ease; }
+.landing-root .landing-bullet:hover { transform: translateX(2px); border-color: var(--l-accent-soft-border); }
+.landing-root .landing-hoverrow { transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.landing-root .landing-hoverrow:hover { background-color: rgb(51 65 85 / 0.7); border-color: rgb(99 102 241 / 0.45); }
+.landing-root .landing-link-nudge { display: inline-block; transition: color 0.15s ease, transform 0.2s ease; }
+.landing-root .landing-link-nudge:hover { transform: translateX(2px); }
+.landing-root .landing-btn-primary .landing-arrow, .landing-root .landing-btn-secondary .landing-arrow { transition: transform 0.2s ease; }
+.landing-root .landing-btn-primary:hover .landing-arrow { transform: translateX(2px); }
+
+@media (hover: hover) {
+  .landing-root .landing-lift { transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease, border-color 0.4s ease; }
+  .landing-root .landing-lift:hover { transform: translateY(-3px); box-shadow: var(--l-shadow-lg); border-color: var(--l-accent-soft-border); }
+  .landing-root .landing-lift:hover::before { opacity: 1; }
+  .landing-root .landing-lift:hover .landing-icon { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero gradient headline: one slow sweep on load, ends exactly on the original look. */
+  .landing-root .landing-gradient-anim {
+    background-image: linear-gradient(90deg, var(--l-grad-a) 0%, var(--l-grad-b) 25%, var(--l-grad-c) 50%, var(--l-grad-a) 100%);
+    background-size: 200% 100%; background-position: 0% 0%;
+    animation: landing-sheen 3.2s 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+  @keyframes landing-sheen { from { background-position: 60% 0%; } to { background-position: 0% 0%; } }
+
+  /* Dashboard preview: contents rise in sequence once the frame is in view. */
+  .landing-root .landing-dash:not([data-inview="true"]) > * { opacity: 0; }
+  .landing-root .landing-dash[data-inview="true"] > * { animation: landing-rise 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+  .landing-root .landing-dash[data-inview="true"] > :nth-child(2) { animation-delay: 0.14s; }
+  .landing-root .landing-dash[data-inview="true"] > :nth-child(3) { animation-delay: 0.28s; }
+  .landing-root .landing-dash:not([data-inview="true"]) .landing-stats > * { opacity: 0; }
+  .landing-root .landing-dash[data-inview="true"] .landing-stats > * { animation: landing-rise 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+  .landing-root .landing-dash[data-inview="true"] .landing-stats > :nth-child(1) { animation-delay: 0.3s; }
+  .landing-root .landing-dash[data-inview="true"] .landing-stats > :nth-child(2) { animation-delay: 0.4s; }
+  .landing-root .landing-dash[data-inview="true"] .landing-stats > :nth-child(3) { animation-delay: 0.5s; }
+  .landing-root .landing-dash[data-inview="true"] .landing-stats > :nth-child(4) { animation-delay: 0.6s; }
+  @keyframes landing-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Bars grow from the left (scaleX = no layout change). Used by dashboard + showcase charts. */
+  .landing-root .landing-grow { transform-origin: left center; transform: scaleX(0); }
+  .landing-root [data-inview="true"] .landing-grow,
+  .landing-root [data-inview="true"].landing-grow {
+    animation: landing-grow 1.4s cubic-bezier(0.25, 0.8, 0.25, 1) both; animation-delay: var(--grow-delay, 0.5s);
+  }
+  @keyframes landing-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Notification cards bob gently (compositor-only; no JS loop). */
+  .landing-root .landing-float { animation: landing-float 9s ease-in-out infinite; animation-delay: var(--float-delay, 0s); }
+  @keyframes landing-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+  /* Showcase: when a tab becomes active its blocks rise in sequence and charts redraw. */
+  .landing-root [data-inview="true"] .landing-preview[data-active="true"] > div > * { animation: landing-rise 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+  .landing-root [data-inview="true"] .landing-preview[data-active="true"] > div > :nth-child(2) { animation-delay: 0.07s; }
+  .landing-root [data-inview="true"] .landing-preview[data-active="true"] > div > :nth-child(3) { animation-delay: 0.14s; }
+  .landing-root [data-inview="true"] .landing-preview[data-active="true"] > div > :nth-child(4) { animation-delay: 0.21s; }
+  .landing-root [data-inview="true"] .landing-preview[data-active="true"] .landing-grow { --grow-delay: 0.3s; }
+  .landing-root .landing-fade-in li { animation: landing-rise 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+  .landing-root .landing-fade-in li:nth-child(1) { animation-delay: 0.05s; }
+  .landing-root .landing-fade-in li:nth-child(2) { animation-delay: 0.11s; }
+  .landing-root .landing-fade-in li:nth-child(3) { animation-delay: 0.17s; }
+
+  /* Final CTA: slow drifting colour field. Plain radial gradients (no blur filter), transform-only, paused off-screen. */
+  .landing-root .landing-cta-drift {
+    position: absolute; inset: -25%; pointer-events: none; will-change: transform;
+    background:
+      radial-gradient(38% 46% at 72% 28%, rgba(124, 92, 255, 0.34), transparent 70%),
+      radial-gradient(34% 42% at 22% 78%, rgba(34, 211, 238, 0.16), transparent 70%);
+    animation: landing-drift 32s ease-in-out infinite alternate; animation-play-state: paused;
+  }
+  .landing-root .landing-cta[data-inview="true"] .landing-cta-drift { animation-play-state: running; }
+  @keyframes landing-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-root .landing-cta-drift { animation: none; }
+  .landing-root .landing-lift, .landing-root .landing-icon, .landing-root .landing-bullet, .landing-root .landing-hoverrow { transition: none; }
+}
+/* Lighter on phones: no drift layer, no continuous work. */
+@media (max-width: 767px) { .landing-root .landing-cta-drift { animation: none; } }
+
+/* Smooth theme switching: LandingPage adds this class for ~0.45s around a theme change.
+   Registered colour tokens on the root cross-fade, so gradients follow too. Kept last so it wins on equal specificity. */
+.landing-root.landing-theme-transition {
+  transition-property: --l-grad-a, --l-grad-b, --l-grad-c, --l-btn-from, --l-btn-mid, --l-btn-to, --l-frame-a, --l-frame-b, --l-frame-c, background-color, color;
+  transition-duration: 0.35s; transition-timing-function: ease;
+}
+.landing-root.landing-theme-transition *, .landing-root.landing-theme-transition *::before, .landing-root.landing-theme-transition *::after {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke, opacity;
+  transition-duration: 0.35s; transition-timing-function: ease; transition-delay: 0s;
+}

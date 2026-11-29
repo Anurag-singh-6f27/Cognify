@@ -24,6 +24,9 @@ public class Video {
     @Column(name = "youtube_url", nullable = false)
     private String youtubeUrl;
 
+    @Column(name = "video_id", nullable = false)
+    private String videoId;
+
     @Column(nullable = false)
     private String title;
 
@@ -31,6 +34,12 @@ public class Video {
 
     @Column(name = "order_index", nullable = false)
     private Integer orderIndex;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "channel_title")
+    private String channelTitle;
 
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;

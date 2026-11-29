@@ -4,7 +4,6 @@ import com.LearningPlatform.main.auth.config.JwtUtil;
 import com.LearningPlatform.main.auth.dto.AuthResponse;
 import com.LearningPlatform.main.auth.dto.LoginRequest;
 import com.LearningPlatform.main.auth.dto.RegisterRequest;
-import com.LearningPlatform.main.auth.model.Role;
 import com.LearningPlatform.main.auth.model.User;
 import com.LearningPlatform.main.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
